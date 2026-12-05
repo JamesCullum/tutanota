@@ -298,7 +298,7 @@ impl CryptoEntityClient {
 	/// Tries authenticating the given decrypted typed_entity against the provided sender_identity_pub_key
 	/// If authentication is necessary the result will be injected into the typed_entity
 	/// Currently this will not change the typed_entity except for (asymmetrically) encrypted mail instances.
-	async fn get_encryption_auth_status_or_none(
+	pub(crate) async fn get_encryption_auth_status_or_none(
 		&self,
 		type_model: &TypeModel,
 		mail: &mut ParsedEntity,

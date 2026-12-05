@@ -18,6 +18,7 @@ import {
 	isNonBlockingSearchAvailable,
 	isSameSearchRestriction,
 	isSameSearchWithExtendedRange,
+	isSearchRangeLimited,
 	mailSearchComparator,
 } from "../model/MailSearchUtils"
 import { SearchRouter } from "../../../common/search/view/SearchRouter"
@@ -162,7 +163,7 @@ export class MailSearchViewModel {
 	}
 
 	onNewUrl(args: Record<string, any>, _requestedPath: string) {
-		const restriction = getMailRestriction(args, this.logins.getUserController().isFreeAccount())
+		const restriction = getMailRestriction(args, !this.canSelectTimePeriod())
 
 		this.currentQuery = args.query ?? this.currentQuery
 		const newQuery: SearchQuery = { query: this.currentQuery, restriction, maxResults: SEARCH_PAGE_SIZE }
@@ -316,7 +317,7 @@ export class MailSearchViewModel {
 		return this.search.indexState
 	}
 	canSelectTimePeriod(): boolean {
-		return !this.isFreeAccount()
+		return !isSearchRangeLimited(this.isFreeAccount())
 	}
 	private searchAgain() {
 		this.updateSearchUrl()

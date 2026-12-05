@@ -152,6 +152,7 @@ import { getTimeFormatForUser } from "../../../common/api/common/utils/UserUtils
 import { showNotAvailableForFreeDialog } from "../../../common/misc/SubscriptionDialogs"
 import { deviceConfig } from "../../../common/misc/DeviceConfig"
 import { showInfoSnackbar } from "../../../../ui/base/SnackBar"
+import { sendViaSmtpIfSelected, withSmtpSenders } from "../../smtp/SmtpSender.js"
 import { loadMailDetails } from "../view/MailViewerUtils"
 import { canSeeTutaLinks } from "../../../common/gui/base/TutaLinkUtils"
 import { createDataFile } from "../../../common/api/worker/utils/DataFile"
@@ -766,14 +767,17 @@ export class MailEditor implements Component<MailEditorAttrs> {
 								"min-width": "250px",
 							},
 						},
-						m(DropDownSelector, {
-							label: "sender_label",
-							items: this.getEnabledSenderAddresses(model),
-							selectedValue: a.model.getSender(),
-							selectedValueDisplay: getMailAddressDisplayText(a.model.getSenderName(), a.model.getSender(), false),
-							selectionChangedHandler: (selection: string) => model.selectSender(selection).then(() => m.redraw()),
-							dropdownWidth: 250,
-						}),
+						m(
+							DropDownSelector,
+							withSmtpSenders(model, () => (this.areDetailsExpanded = true), {
+								label: "sender_label",
+								items: this.getEnabledSenderAddresses(model),
+								selectedValue: a.model.getSender(),
+								selectedValueDisplay: getMailAddressDisplayText(a.model.getSenderName(), a.model.getSender(), false),
+								selectionChangedHandler: (selection: string) => model.selectSender(selection).then(() => m.redraw()),
+								dropdownWidth: 250,
+							}),
+						),
 					),
 					isConfidential
 						? m(
@@ -1401,6 +1405,16 @@ async function createMailEditorDialog(
 
 		isSending = true
 		try {
+			const sentViaSmtp = await sendViaSmtpIfSelected(model)
+			if (sentViaSmtp != null) {
+				if (sentViaSmtp) {
+					dispose()
+					dialog.close()
+					showInfoSnackbar("emailSent_msg")
+				}
+				return
+			}
+
 			// Note: model.send() will save without checking for conflicts, but unlike saving, send() will only ever be
 			// triggered by the user, so this is acceptable.
 			const sendAtDate = model.getSendAtDate()

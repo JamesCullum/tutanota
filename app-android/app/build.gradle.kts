@@ -193,3 +193,9 @@ dependencies {
 	androidTestImplementation(libs.jackson.databind)
 	androidTestImplementation(libs.androidx.room.testing)
 }
+
+// Better Tuta: SMTP sending
+dependencies {
+	implementation("org.eclipse.angus:angus-mail:2.0.4")
+}
+android.packaging.resources.excludes += listOf("META-INF/NOTICE.md", "META-INF/LICENSE.md")

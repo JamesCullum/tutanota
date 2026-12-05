@@ -31,6 +31,8 @@ class RemoteBridge(
 	private val webView: WebView,
 	private val globalDispatcher: AndroidGlobalDispatcher,
 	private val commonSystemFacade: AndroidCommonSystemFacade,
+	/** facades that are not part of the generated IPC, by name */
+	private val extraFacades: Map<String, suspend (method: String, args: List<String>) -> String> = emptyMap(),
 ) : NativeInterface {
 	private val requests = mutableMapOf<String, Continuation<String>>()
 	private var webMessagePort: WebMessagePort? = null
@@ -153,8 +155,10 @@ class RemoteBridge(
 		require(method == "ipc") {
 			"remote request method must be 'ipc', got $method"
 		}
+		val facadeName: String = json.decodeFromString(args[0])
+		extraFacades[facadeName]?.let { return it(json.decodeFromString(args[1]), args.slice(2..args.lastIndex)) }
 		return globalDispatcher.dispatch(
-			json.decodeFromString(args[0]),
+			facadeName,
 			json.decodeFromString(args[1]),
 			args.slice(2..args.lastIndex),
 		)

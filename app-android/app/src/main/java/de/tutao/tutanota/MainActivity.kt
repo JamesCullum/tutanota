@@ -259,6 +259,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 			webView,
 			globalDispatcher,
 			commonSystemFacade,
+			mapOf(de.tutao.tutanota.smtp.SmtpFacade(this).asExtraFacade()),
 		)
 
 		themeFacade.applyTheme(resources.configuration)

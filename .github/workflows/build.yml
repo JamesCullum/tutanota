@@ -17,7 +17,8 @@ concurrency:
 
 env:
   UPSTREAM: https://github.com/tutao/tutanota
-  PATCH_BRANCH: spam-notification-filter
+  PATCH_BRANCH: patched
+  RELEASE_PREFIX: patched-
 
 jobs:
   check:
@@ -50,7 +51,7 @@ jobs:
           version=${tag#tutanota-android-release-}
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "spamfilter-$version" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          if gh release view "$RELEASE_PREFIX$version" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -77,9 +78,9 @@ jobs:
           git fetch --no-tags "$UPSTREAM" master:refs/remotes/upstream/master "refs/tags/tutanota-*:refs/tags/tutanota-*"
           commits=$(git rev-list --no-merges --reverse HEAD --not upstream/master --tags="tutanota-*" -- . ":!README.md" ":!.github")
           {
-            echo "Unofficial build of $TAG with the spam notification filter, see the README."
+            echo "Unofficial build of $TAG with the fork's changes, see the README."
             echo
-            echo "Patch:"
+            echo "Changes:"
             git log --no-walk=unsorted --format='- %h %s' $commits
           } > "$RUNNER_TEMP/notes.md"
           git config user.name "github-actions[bot]"
@@ -146,7 +147,7 @@ jobs:
     permissions:
       contents: write
     env:
-      RELEASE: spamfilter-${{ needs.check.outputs.version }}
+      VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -156,5 +157,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          RELEASE=$RELEASE_PREFIX$VERSION
           gh release create "$RELEASE" dist/*.apk dist/SHA256SUMS -R "$GITHUB_REPOSITORY" --target "$PATCH_BRANCH" \
             --title "$RELEASE" --notes-file dist/notes.md

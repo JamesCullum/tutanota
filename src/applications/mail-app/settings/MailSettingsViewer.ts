@@ -4,6 +4,7 @@ import { lang } from "../../../ui/utils/LanguageViewModel"
 import { OperationType } from "../../../platform-kit/meta"
 import { LazyLoaded, ofClass } from "../../../platform-kit/utils"
 import { MailAddressTable } from "../../common/settings/mailaddress/MailAddressTable.js"
+import { renderSmtpAccountsSettings } from "../smtp/SmtpAccountsSettings.js"
 import { Dialog } from "../../../ui/base/Dialog"
 import { showProgressDialog } from "../../../ui/dialogs/ProgressDialog"
 import stream from "mithril/stream"
@@ -318,6 +319,7 @@ export class MailSettingsViewer implements UpdatableSettingsViewer {
 								}),
 							)
 						: null,
+					renderSmtpAccountsSettings(),
 				],
 			),
 		]

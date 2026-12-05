@@ -189,6 +189,13 @@ export function isIncompleteMailResult(searchResult: SearchResult, currentIndexT
 }
 
 /**
+ * The apps index the whole mailbox locally, so only the web client limits the search range of free accounts.
+ */
+export function isSearchRangeLimited(isFreeAccount: boolean): boolean {
+	return isFreeAccount && isNonBlockingSearchAvailable()
+}
+
+/**
  * @return true if non-blocking search is used on the current client
  */
 export function isNonBlockingSearchAvailable(): boolean {

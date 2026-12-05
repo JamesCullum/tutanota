@@ -979,10 +979,10 @@ export class MailViewModel {
 	}
 
 	async getSearchResult({ query, maxResults }: QuickSearchQuery): Promise<LiveSearchResult<Mail>> {
-		const { createMailRestriction, getFreeSearchStartDate } = await import("../../search/model/MailSearchUtils.js")
+		const { createMailRestriction, getFreeSearchStartDate, isSearchRangeLimited } = await import("../../search/model/MailSearchUtils.js")
 		const restriction = createMailRestriction({
 			start: null,
-			end: this.logins.getUserController().isFreeAccount() ? getFreeSearchStartDate().getTime() : null,
+			end: isSearchRangeLimited(this.logins.getUserController().isFreeAccount()) ? getFreeSearchStartDate().getTime() : null,
 			field: null,
 			folderIds: [],
 		})

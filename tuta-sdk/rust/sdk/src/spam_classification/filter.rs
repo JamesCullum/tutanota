@@ -1,8 +1,8 @@
 use super::model::SpamModel;
 use super::preprocess::{create_model_input, SpamMailDatum};
 use super::{
-	check_inbox_rule, decide, InboxRuleCheck, InboxRuleSubject, NewMailFacts, SenderTrust,
-	SourceFolder, SpamDecisionReason,
+	check_expanded_inbox_rule, check_inbox_rule, decide, InboxRuleCheck, InboxRuleSubject,
+	MailFromSelf, NewMailFacts, SenderTrust, SourceFolder, SpamDecisionReason,
 };
 #[cfg_attr(test, mockall_double::double)]
 use crate::contacts::contact_facade::ContactFacade;
@@ -13,8 +13,8 @@ use crate::entities::entity_facade::EntityFacade;
 use crate::entities::generated::storage::{BlobAccessTokenPostIn, BlobReadData};
 use crate::entities::generated::sys::RootInstance;
 use crate::entities::generated::tutanota::{
-	Mail, MailAddress, MailBox, MailDetails, MailDetailsBlob, MailSet, MailboxGroupRoot,
-	TutanotaProperties,
+	ExpandedInboxRule, Mail, MailAddress, MailBox, MailDetails, MailDetailsBlob, MailSet,
+	MailboxGroupRoot, MailboxProperties, TutanotaProperties,
 };
 use crate::entities::Entity;
 #[cfg_attr(test, mockall_double::double)]
@@ -27,7 +27,7 @@ use crate::services::generated::storage::BlobAccessTokenService;
 #[cfg_attr(test, mockall_double::double)]
 use crate::services::service_executor::ResolvingServiceExecutor;
 use crate::services::ExtraServiceParams;
-use crate::tutanota_constants::SYSTEM_GROUP_MAIL_ADDRESS;
+use crate::tutanota_constants::{EncryptionAuthStatus, SYSTEM_GROUP_MAIL_ADDRESS};
 use crate::type_model_provider::TypeModelProvider;
 #[cfg_attr(test, mockall_double::double)]
 use crate::user_facade::UserFacade;
@@ -39,6 +39,8 @@ use std::sync::Arc;
 
 const AUTH_STATUS_AUTHENTICATED: i64 = 0;
 const MAIL_STATE_RECEIVED: i64 = 2;
+const SPAM_FILTER_BEHAVIOR_STRICT: i64 = 1;
+const INBOX_RULE_ACTION_EXCLUDE_SPAM: &str = "3";
 
 #[derive(uniffi::Record, Debug, Clone, PartialEq)]
 pub struct NewMailSpamVerdict {
@@ -104,9 +106,27 @@ impl SpamNotificationFilter {
 			.await
 			.map_err(|e| ApiCallError::internal(format!("cannot resolve mail session key: {e}")))?
 			.ok_or_else(|| ApiCallError::internal("mail has no session key".to_owned()))?;
-		let decrypted =
+		let sender_identity_pub_key = session_key.sender_identity_pub_key.clone();
+		let mut decrypted =
 			self.entity_facade
 				.decrypt_and_map(&type_model, encrypted, session_key.clone())?;
+		// CryptoEntityClient.load sets this as well, the client relies on it for its sender checks
+		if let Some(auth_status) = self
+			.crypto_entity_client
+			.get_encryption_auth_status_or_none(
+				&type_model,
+				&mut decrypted,
+				sender_identity_pub_key,
+			)
+			.await?
+		{
+			let attribute_id =
+				type_model.get_attribute_id_by_attribute_name("encryptionAuthStatus")?;
+			decrypted.insert(
+				attribute_id,
+				crate::element_value::ElementValue::Number(auth_status),
+			);
+		}
 		let mail = self
 			.instance_mapper
 			.parse_entity::<Mail>(decrypted)
@@ -174,8 +194,10 @@ impl SpamNotificationFilter {
 		Ok(blob.details)
 	}
 
-	async fn load_folders(&self, mail_group: &GeneratedId) -> Result<Vec<MailSet>, ApiCallError> {
-		let group_root: MailboxGroupRoot = self.crypto_entity_client.load(mail_group).await?;
+	async fn load_folders(
+		&self,
+		group_root: &MailboxGroupRoot,
+	) -> Result<Vec<MailSet>, ApiCallError> {
 		let mailbox: MailBox = self.crypto_entity_client.load(&group_root.mailbox).await?;
 		self.crypto_entity_client
 			.load_range(
@@ -198,6 +220,58 @@ impl SpamNotificationFilter {
 		};
 		let root: RootInstance = self.crypto_entity_client.load(&root_id).await?;
 		self.crypto_entity_client.load(&root.reference).await
+	}
+
+	/// mirrors InboxRuleModel: legacy rules are used until the client migrated them to expanded rules
+	async fn load_inbox_rules(
+		&self,
+		group_root: &MailboxGroupRoot,
+		mailbox_properties: Option<&MailboxProperties>,
+		mail: &InboxRuleSubject<'_>,
+	) -> Result<Vec<InboxRuleCheck>, ApiCallError> {
+		let legacy_rules = self.load_tutanota_properties().await?.inboxRules;
+		let expanded_list = match &group_root.inboxRules {
+			Some(list) if legacy_rules.is_empty() => &list.list,
+			_ => {
+				return Ok(legacy_rules
+					.iter()
+					.map(|rule| InboxRuleCheck {
+						matches: check_inbox_rule(&rule.r#type, &rule.value, mail),
+						exclude_from_spam_filter: rule.excludeFromSpamFilter.unwrap_or(false),
+					})
+					.collect())
+			},
+		};
+		let Some(order) = mailbox_properties.map(|p| &p.inboxRuleOrder) else {
+			return Ok(vec![]);
+		};
+		let rules: Vec<ExpandedInboxRule> = self
+			.crypto_entity_client
+			.load_all(expanded_list, ListLoadDirection::ASC)
+			.await?;
+		Ok(order
+			.iter()
+			.filter_map(|entry| {
+				rules.iter().find(|rule| {
+					rule._id
+						.as_ref()
+						.is_some_and(|id| id.element_id == entry.listElementId)
+				})
+			})
+			.filter(|rule| rule.enabled)
+			.map(|rule| InboxRuleCheck {
+				matches: check_expanded_inbox_rule(
+					rule.conditions
+						.iter()
+						.map(|c| (c.r#type.as_str(), c.value.as_str())),
+					mail,
+				),
+				exclude_from_spam_filter: rule
+					.actions
+					.iter()
+					.any(|a| a.r#type == INBOX_RULE_ACTION_EXCLUDE_SPAM),
+			})
+			.collect())
 	}
 
 	async fn is_from_contact(&self, sender: &str) -> Result<bool, ApiCallError> {
@@ -228,7 +302,8 @@ impl SpamNotificationFilter {
 			._ownerGroup
 			.clone()
 			.ok_or_else(|| ApiCallError::internal("mail has no owner group".into()))?;
-		let folders = self.load_folders(&mail_group).await?;
+		let group_root: MailboxGroupRoot = self.crypto_entity_client.load(&mail_group).await?;
+		let folders = self.load_folders(&group_root).await?;
 		let folder_kind = |kind: MailSetKind| {
 			folders
 				.iter()
@@ -264,13 +339,26 @@ impl SpamNotificationFilter {
 		let details = self.load_mail_details(&mail, &session_key).await?;
 		let details_authenticated = details.authStatus == AUTH_STATUS_AUTHENTICATED;
 
+		let from_self = if !self.is_from_self(&mail.sender.address).await {
+			MailFromSelf::No
+		} else if details_authenticated
+			&& mail.encryptionAuthStatus
+				== Some(EncryptionAuthStatus::TutacryptAuthenticationSucceeded as i64)
+		{
+			MailFromSelf::Authenticated
+		} else {
+			MailFromSelf::Spoofed
+		};
 		let sender_trust = SenderTrust {
 			is_contact: details_authenticated && self.is_from_contact(&mail.sender.address).await?,
-			is_self: details_authenticated && self.is_from_self(&mail.sender.address).await,
+			from_self,
 			is_tuta_team: is_tuta_team_mail(&mail),
 		};
 
-		let properties = self.load_tutanota_properties().await?;
+		let mailbox_properties: Option<MailboxProperties> = match &group_root.mailboxProperties {
+			Some(id) => Some(self.crypto_entity_client.load(id).await?),
+			None => None,
+		};
 		let mut from = vec![mail.sender.address.as_str()];
 		if let Some(envelope_sender) = &mail.differentEnvelopeSender {
 			from.push(envelope_sender.as_str());
@@ -285,15 +373,11 @@ impl SpamNotificationFilter {
 				.headers
 				.as_ref()
 				.and_then(|h| h.compressedHeaders.as_deref().or(h.headers.as_deref())),
+			has_attachments: !mail.attachments.is_empty(),
 		};
-		let inbox_rules = properties
-			.inboxRules
-			.iter()
-			.map(|rule| InboxRuleCheck {
-				matches: check_inbox_rule(&rule.r#type, &rule.value, &rule_subject),
-				exclude_from_spam_filter: rule.excludeFromSpamFilter.unwrap_or(false),
-			})
-			.collect();
+		let inbox_rules = self
+			.load_inbox_rules(&group_root, mailbox_properties.as_ref(), &rule_subject)
+			.await?;
 
 		let datum = create_spam_mail_datum(&mail, &details);
 		let mut probability = None;
@@ -320,6 +404,11 @@ impl SpamNotificationFilter {
 			phishing_status: mail.phishingStatus,
 			server_classification_data: mail.serverClassificationData.as_deref(),
 			sender_trust,
+			details_authenticated,
+			strict_spam_filter: mailbox_properties
+				.as_ref()
+				.and_then(|p| p.spamFilterBehavior)
+				== Some(SPAM_FILTER_BEHAVIOR_STRICT),
 			inbox_rules,
 			model_says_spam,
 		});
@@ -356,8 +445,18 @@ fn clean_mail_address(address: &str) -> String {
 
 fn is_tuta_team_mail(mail: &Mail) -> bool {
 	let address = mail.sender.address.as_str();
+	let valid_encryption_auth = match mail.encryptionAuthStatus {
+		None => true,
+		Some(status) => matches!(
+			EncryptionAuthStatus::try_from(status),
+			Ok(EncryptionAuthStatus::RSANoAuthentication
+				| EncryptionAuthStatus::TutacryptAuthenticationSucceeded
+				| EncryptionAuthStatus::TutacryptSender)
+		),
+	};
 	mail.confidential
 		&& mail.state == MAIL_STATE_RECEIVED
+		&& valid_encryption_auth
 		&& (address == SYSTEM_GROUP_MAIL_ADDRESS
 			|| address.ends_with("@tutao.de")
 			|| address == "no-reply@tutanota.de")

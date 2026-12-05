@@ -28,3 +28,13 @@
 
 -dontwarn org.apache.harmony.xnet.provider.jsse.NativeCrypto
 -dontwarn org.slf4j.impl.*
+# SMTP sending: Jakarta Mail loads its providers and data handlers by name
+-keep class org.eclipse.angus.mail.** { *; }
+-keep class org.eclipse.angus.activation.** { *; }
+-keep class jakarta.mail.** { *; }
+-keep class jakarta.activation.** { *; }
+-dontwarn org.eclipse.angus.**
+-dontwarn jakarta.**
+-dontwarn java.awt.**
+-dontwarn javax.security.sasl.**
+-dontwarn org.graalvm.**

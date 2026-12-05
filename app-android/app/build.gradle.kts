@@ -194,8 +194,23 @@ dependencies {
 	androidTestImplementation(libs.androidx.room.testing)
 }
 
-// Better Tuta: SMTP sending
+// Pulse for Tuta: SMTP sending
 dependencies {
 	implementation("org.eclipse.angus:angus-mail:2.0.4")
 }
 android.packaging.resources.excludes += listOf("META-INF/NOTICE.md", "META-INF/LICENSE.md")
+
+// Pulse for Tuta: an own app id, so it installs next to the official app without sharing accounts or file providers
+val pulseAppId = "io.github.jamescullum.pulsefortuta"
+android.productFlavors.getByName("tutao") { applicationId = pulseAppId }
+android.buildTypes.configureEach {
+	val suffix = when (name) {
+		"debug" -> ".debug"
+		"releaseTest" -> ".test"
+		else -> ""
+	}
+	resValue("string", "package_name", pulseAppId + suffix)
+	resValue("string", "account_type", pulseAppId + suffix)
+	manifestPlaceholders["contentProviderAuthority"] = "$pulseAppId.fileprovider$suffix"
+	buildConfigField("String", "FILE_PROVIDER_AUTHORITY", "\"$pulseAppId.fileprovider$suffix\"")
+}

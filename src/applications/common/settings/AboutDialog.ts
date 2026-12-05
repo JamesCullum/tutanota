@@ -12,6 +12,7 @@ import { prepareLogContent, showLogsDialog } from "../gui/LogDialogUtils"
 import { ClientDetector } from "../../../platform-kit/app-env/boot/ClientDetector"
 import { EnvProvider, TabIndex } from "@tutao/app-env"
 import { getTutaLogoSvg } from "../../../ui/base/Logo"
+import { renderPulseAbout } from "../gui/pulse/PulseBranding"
 import { theme } from "../../../ui/theme"
 import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import { Keys } from "../../../ui/utils/KeyboardKeys"
@@ -38,6 +39,7 @@ export class AboutDialog implements Component<AboutDialogAttrs> {
 
 	view(vnode: Vnode<AboutDialogAttrs>): Children {
 		return m(".flex.col", [
+			renderPulseAbout(),
 			m(".center.mt-16", "Powered by"),
 			m(
 				".center",

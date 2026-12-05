@@ -1,4 +1,5 @@
 import m, { Children, Vnode } from "mithril"
+import { renderPulseLoginNotice } from "../gui/pulse/PulseBranding"
 import { EnvProvider, EnvProviderSingleton } from "@tutao/app-env"
 import { lang, TranslationKey } from "../../../ui/utils/LanguageViewModel.js"
 import { defer, DeferredObject } from "@tutao/utils"
@@ -114,6 +115,7 @@ export class LoginView extends BaseTopLevelView implements TopLevelView<LoginVie
 							},
 						},
 						[
+							renderPulseLoginNotice(),
 							m(
 								".content-bg.border-radius-12.pb-16",
 								{

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+		xmlns:tools="http://schemas.android.com/tools">
+	<application>
+		<activity android:name=".MainActivity" tools:node="merge">
+			<!-- Pulse for Tuta: security key results come back as tutanota://<base64 result>, see PulseWebauthn -->
+			<intent-filter>
+				<data
+						android:scheme="tutanota"
+						android:sspPrefix="//eyJ0eXBlIjoi"/>
+
+				<category android:name="android.intent.category.BROWSABLE"/>
+				<category android:name="android.intent.category.DEFAULT"/>
+
+				<action android:name="android.intent.action.VIEW"/>
+			</intent-filter>
+		</activity>
+	</application>
+</manifest>

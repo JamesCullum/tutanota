@@ -237,7 +237,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 			fileFacade,
 			AndroidMobileContactsFacade(this),
 			paymentsFacade,
-			AndroidMobileSystemFacade(
+			de.tutao.tutanota.pulse.TutaLinkNotice.wrap(this, AndroidMobileSystemFacade(
 				fileFacade,
 				this,
 				this,
@@ -246,7 +246,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 				AppType.MAIL,
 				null,
 				tempDir
-			),
+			)),
 			CredentialsEncryptionFactory.create(this, cryptoFacade, db),
 			cryptoFacade,
 			nativePushFacade,
@@ -338,6 +338,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 				if (url.startsWith(BASE_WEB_VIEW_URL)) {
 					return false
 				}
+				if (de.tutao.tutanota.pulse.TutaLinkNotice.interceptTutaLink(this@MainActivity, url)) return true
 				val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
 				try {
 					startActivity(intent)
@@ -506,7 +507,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 				}
 			}
 
-			customIntent.launchUrl(this, uri)
+			customIntent.launchUrl(this, de.tutao.tutanota.pulse.PulseWebauthn.withPulseCallback(uri))
 		}
 	}
 
@@ -586,6 +587,7 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 	private fun handleIntent(intent: Intent) = lifecycleScope.launch {
 		// When we redirect to the app from outside, for example after doing payment verification,
 		// we don't want to do any kind of intent handling
+		de.tutao.tutanota.pulse.PulseWebauthn.normalizeResultIntent(intent)
 		val data = intent.data
 
 		if (data != null && data.scheme == "tutanota" && data.host == "webauthn") {

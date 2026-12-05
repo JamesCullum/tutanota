@@ -10,6 +10,7 @@ import { ExternalLink } from "../../../ui/base/ExternalLink.js"
 import { px, size } from "../../../ui/size.js"
 import { prepareLogContent, showLogsDialog } from "../gui/LogDialogUtils"
 import { getTutaLogoSvg } from "../../../ui/base/Logo"
+import { renderPulseAbout } from "../gui/pulse/PulseBranding"
 import { theme } from "../../../ui/theme"
 import { isKeyPressed } from "../../../ui/utils/KeyManager"
 import { Keys } from "../../../ui/utils/KeyboardKeys"
@@ -38,6 +39,7 @@ export class AboutDialog implements Component<AboutDialogAttrs> {
 
 	view(vnode: Vnode<AboutDialogAttrs>): Children {
 		return m(".flex.col", [
+			renderPulseAbout(),
 			m(".center.mt-16", "Powered by"),
 			m(
 				".center",

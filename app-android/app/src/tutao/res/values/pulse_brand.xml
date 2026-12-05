@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta branding, overrides the resources of the same name in main -->
+<resources>
+	<string name="app_name" translatable="false">Pulse for Tuta</string>
+	<color name="ic_logo_background">#FFF4F7</color>
+</resources>

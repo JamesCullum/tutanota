@@ -3,7 +3,8 @@ import { Icons } from "../../../../ui/base/icons/Icons.js"
 import { windowFacade } from "../../misc/WindowFacade.js"
 import { lang } from "../../../../ui/utils/LanguageViewModel.js"
 import { ClientDetector } from "../../../../platform-kit/app-env/boot/ClientDetector"
-import { EnvProvider, TUTA_CALENDAR_APP_STORE_URL, TUTA_CALENDAR_GOOGLE_PLAY_URL, TUTA_MAIL_APP_STORE_URL, TUTA_MAIL_GOOGLE_PLAY_URL } from "@tutao/app-env"
+import { EnvProvider, TUTA_CALENDAR_APP_STORE_URL, TUTA_CALENDAR_GOOGLE_PLAY_URL } from "@tutao/app-env"
+import { PULSE_PLAY_STORE_URL } from "../../gui/pulse/PulseBranding"
 import { locator } from "../../api/main/CommonLocator.js"
 import { Dialog } from "../../../../ui/base/Dialog.js"
 import { Card } from "../../../../ui/base/Card"
@@ -55,8 +56,8 @@ export class SupportSuccessPage implements Component<SupportSuccessPageAttrs> {
 			])
 		} else {
 			return m.fragment({}, [
-				this.renderAppStoreLink(TUTA_MAIL_APP_STORE_URL, closeDialog),
-				this.renderGooglePlayLink(TUTA_MAIL_GOOGLE_PLAY_URL, closeDialog),
+				// Pulse for Tuta: only on Google Play, rated there instead of the official app
+				this.renderGooglePlayLink(PULSE_PLAY_STORE_URL, closeDialog),
 			])
 		}
 	}

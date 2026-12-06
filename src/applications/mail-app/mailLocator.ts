@@ -180,6 +180,7 @@ import { LegacyInboxRuleHandler } from "./mail/model/LegacyInboxRuleHandler"
 import { showMeteredConnectionWarningDialog } from "../common/gui/dialogs/MeteredConnectionWarningDialog"
 import { MailIndexingAbortReason } from "./workerUtils/index/MailIndexer"
 import { DriveFileSharingFacade } from "../common/api/worker/facades/lazy/DriveFileSharingFacade"
+import { PULSE_PLAY_STORE_APP_URL } from "../common/gui/pulse/PulseBranding"
 
 EnvProvider.assertMainOrNode()
 
@@ -1477,7 +1478,7 @@ class MailLocator implements CommonLocator {
 			await this.desktopSettingsFacade.manualUpdate()
 		} else if (EnvProvider.get().isApp()) {
 			if (EnvProvider.get().isAndroidApp()) {
-				this.nativeInterfaces?.mobileSystemFacade.openLink("market://details?id=de.tutao.tutanota")
+				this.nativeInterfaces?.mobileSystemFacade.openLink(PULSE_PLAY_STORE_APP_URL)
 			} else if (EnvProvider.get().isIOSApp()) {
 				this.nativeInterfaces?.mobileSystemFacade.openLink("itms-apps://itunes.apple.com/app/id922429609")
 			}

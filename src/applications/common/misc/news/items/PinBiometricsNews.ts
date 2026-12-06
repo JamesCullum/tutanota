@@ -1,4 +1,5 @@
 import { NewsListItem } from "../NewsListItem.js"
+import { PULSE_PLAY_STORE_URL } from "../../../gui/pulse/PulseBranding"
 import Mithril from "mithril"
 import m from "mithril"
 import { lang } from "../../../../../ui/utils/LanguageViewModel.js"
@@ -11,7 +12,7 @@ import { ExternalLink } from "../../../../../ui/base/ExternalLink.js"
 import { EnvProvider } from "@tutao/app-env"
 import { NewsId } from "@tutao/entities/tutanota"
 
-const playstoreLink = "https://play.google.com/store/apps/details?id=de.tutao.tutanota"
+const playstoreLink = PULSE_PLAY_STORE_URL
 const appstoreLink = "https://apps.apple.com/app/tutanota/id922429609"
 
 /**

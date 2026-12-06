@@ -8,6 +8,7 @@ import { Icons } from "../../../../ui/base/icons/Icons.js"
 import { theme } from "../../../../ui/theme.js"
 import { TitleSection } from "../../../../ui/TitleSection"
 import { windowFacade } from "../../misc/WindowFacade"
+import { pulseAppSupportSection } from "../../gui/pulse/PulseSupport"
 
 type Props = {
 	data: SupportDialogState
@@ -32,6 +33,7 @@ export class SupportLandingPage implements Component<Props> {
 			},
 		}))
 
+		visibleCategorySections.unshift(pulseAppSupportSection())
 		visibleCategorySections.push({
 			leftIcon: { icon: Icons.QuestionmarkFilled, title: "emptyString_msg", fill: theme.primary },
 			text: { text: "tuta.com/support", testId: "" },

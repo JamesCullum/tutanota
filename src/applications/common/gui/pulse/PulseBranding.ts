@@ -8,6 +8,10 @@ import { pulseKey } from "./PulseTranslations"
 export const PULSE_NAME = "Pulse for Tuta"
 export const PULSE_SOURCE_URL = "https://github.com/JamesCullum/tutanota"
 
+/** Where Pulse is rated, instead of the official app's store page. */
+export const PULSE_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=io.github.jamescullum.pulsefortuta"
+/** Opens Pulse's listing in the Play Store app for updates, instead of the official app's. */
+export const PULSE_PLAY_STORE_APP_URL = "market://details?id=io.github.jamescullum.pulsefortuta"
 
 export type PulseTextKey = "loginNotice" | "aboutText" | "source" | "basedOn"
 

@@ -676,6 +676,8 @@ class MainActivity : AppCompatActivity(), ActivityUtils, WebViewReloader, Webaut
 			println("failed to set up mobile payment: $e")
 			parameters["paymentSetup"] = "none"
 		}
+		// Pulse for Tuta: plans are bought from Tuta directly, never in this app
+		parameters["paymentSetup"] = "none"
 		val queryBuilder = StringBuilder()
 		for ((key, value) in parameters) {
 			try {

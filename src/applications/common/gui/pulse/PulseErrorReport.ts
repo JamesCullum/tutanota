@@ -21,12 +21,14 @@ export async function reportErrorOnGithub(content: { subject: string; message: s
 	windowFacade.openLink(githubIssueUrl(content.subject, content.message))
 }
 
-export function githubIssueUrl(subject: string, message: string): string {
+/** @param asCode whether the message goes into a code block, as for error messages */
+export function githubIssueUrl(subject: string, message: string, asCode: boolean = true): string {
+	const format = (text: string) => (asCode ? "```\n" + text + "\n```" : text)
 	let text = message.trim()
-	let body = encodeURIComponent("```\n" + text + "\n```")
+	let body = encodeURIComponent(format(text))
 	while (body.length > MAX_ENCODED_BODY) {
 		text = text.slice(0, Math.floor(text.length * 0.9))
-		body = encodeURIComponent("```\n" + text + "\n…\n```")
+		body = encodeURIComponent(format(text + "\n…"))
 	}
 	return `${PULSE_SOURCE_URL}/issues/new?title=${encodeURIComponent(subject)}&body=${body}`
 }

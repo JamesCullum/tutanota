@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Веза ка Тути</string>
+	<string name="pulse_tuta_link_message">Ова веза води на %1$s, веб-сајт Туте. Као и званична апликација, Pulse for Tuta овде води ка Тути.\n\nPulse for Tuta је незванични, алтернативни клијент за Tuta Mail. Не развија га нити подржава Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Отвори</string>
+</resources>

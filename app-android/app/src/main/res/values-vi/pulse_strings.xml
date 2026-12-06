@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Liên kết đến Tuta</string>
+	<string name="pulse_tuta_link_message">Liên kết này dẫn đến %1$s, trang web của Tuta. Giống như ứng dụng chính thức, Pulse for Tuta liên kết đến Tuta ở đây.\n\nPulse for Tuta là một ứng dụng khách thay thế, không chính thức cho Tuta Mail. Ứng dụng không do Tuta (Tutao GmbH) phát triển hay hỗ trợ.</string>
+	<string name="pulse_tuta_link_open">Mở</string>
+</resources>

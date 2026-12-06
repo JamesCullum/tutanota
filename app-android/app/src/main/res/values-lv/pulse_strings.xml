@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Saite uz Tuta</string>
+	<string name="pulse_tuta_link_message">Šī saite ved uz %1$s, Tuta tīmekļa vietni. Tāpat kā oficiālā lietotne, Pulse for Tuta šeit ved uz Tuta.\n\nPulse for Tuta ir neoficiāls, alternatīvs Tuta Mail klients. To neizstrādā un neatbalsta Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Atvērt</string>
+</resources>

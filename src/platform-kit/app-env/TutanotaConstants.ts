@@ -61,7 +61,7 @@ export class TutanotaConstants {
 	public static readonly BIRTHDAY_CALENDAR_BASE_ID: string = "birthday_calendar"
 	public static readonly DEFAULT_BIRTHDAY_CALENDAR_COLOR: string = "FF9933"
 	public static readonly MAX_LABELS_PER_MAIL: number = 5
-	public static readonly TUTA_MAIL_GOOGLE_PLAY_URL: string = "https://play.google.com/store/apps/details?id=de.tutao.tutanota"
+	public static readonly TUTA_MAIL_GOOGLE_PLAY_URL: string = "https://play.google.com/store/apps/details?id=io.github.jamescullum.pulsefortuta" // Pulse for Tuta
 	public static readonly TUTA_MAIL_APP_STORE_URL: string = "https://apps.apple.com/app/secure-mail-client-tuta/id922429609"
 	public static readonly TUTA_CALENDAR_GOOGLE_PLAY_URL: string = "https://play.google.com/store/apps/details?id=de.tutao.calendar"
 	public static readonly TUTA_CALENDAR_APP_STORE_URL: string = "https://apps.apple.com/app/tuta-calendar-planner-app/id6657977811"

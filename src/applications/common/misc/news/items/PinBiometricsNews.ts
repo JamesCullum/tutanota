@@ -11,7 +11,7 @@ import { ExternalLink } from "../../../../../ui/base/ExternalLink.js"
 import { EnvProvider, EnvProviderSingleton } from "@tutao/app-env"
 import { NewsId } from "@tutao/entities/tutanota"
 
-const playstoreLink = "https://play.google.com/store/apps/details?id=de.tutao.tutanota"
+const playstoreLink = "https://play.google.com/store/apps/details?id=io.github.jamescullum.pulsefortuta" // Pulse for Tuta
 const appstoreLink = "https://apps.apple.com/app/tutanota/id922429609"
 
 /**

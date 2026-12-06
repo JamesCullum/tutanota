@@ -8,7 +8,6 @@ import { pulseKey } from "./PulseTranslations"
 export const PULSE_NAME = "Pulse for Tuta"
 export const PULSE_SOURCE_URL = "https://github.com/JamesCullum/tutanota"
 
-
 export type PulseTextKey = "loginNotice" | "aboutText" | "source" | "basedOn"
 
 /** Texts live in src/ui/translations/pulse_<code>.ts, see PulseTranslations. */

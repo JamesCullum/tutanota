@@ -1503,7 +1503,7 @@ class MailLocator implements CommonLocator {
 			await this.desktopSettingsFacade.manualUpdate()
 		} else if (EnvProviderSingleton.envProvider.isApp()) {
 			if (EnvProviderSingleton.envProvider.isAndroidApp()) {
-				this.nativeInterfaces?.mobileSystemFacade.openLink("market://details?id=de.tutao.tutanota")
+				this.nativeInterfaces?.mobileSystemFacade.openLink("market://details?id=io.github.jamescullum.pulsefortuta") // Pulse for Tuta
 			} else if (EnvProviderSingleton.envProvider.isIOSApp()) {
 				this.nativeInterfaces?.mobileSystemFacade.openLink("itms-apps://itunes.apple.com/app/id922429609")
 			}

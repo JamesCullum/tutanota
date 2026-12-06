@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Tuta へのリンク</string>
+	<string name="pulse_tuta_link_message">このリンクは Tuta のウェブサイト %1$s に移動します。公式アプリと同じく、Pulse for Tuta もここで Tuta にリンクしています。\n\nPulse for Tuta は Tuta Mail の非公式な代替クライアントです。Tuta（Tutao GmbH）が開発・サポートしているものではありません。</string>
+	<string name="pulse_tuta_link_open">開く</string>
+</resources>

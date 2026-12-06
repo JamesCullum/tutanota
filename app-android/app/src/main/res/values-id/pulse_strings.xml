@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Tautan ke Tuta</string>
+	<string name="pulse_tuta_link_message">Tautan ini mengarah ke %1$s, situs web Tuta. Sama seperti aplikasi resmi, Pulse for Tuta menautkan ke Tuta di sini.\n\nPulse for Tuta adalah klien alternatif tidak resmi untuk Tuta Mail. Aplikasi ini tidak dibuat atau didukung oleh Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Buka</string>
+</resources>

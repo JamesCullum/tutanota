@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">指向 Tuta 的链接</string>
+	<string name="pulse_tuta_link_message">此链接将打开 Tuta 的网站 %1$s。与官方应用一样，Pulse for Tuta 在此处链接到 Tuta。\n\nPulse for Tuta 是 Tuta Mail 的非官方替代客户端，并非由 Tuta（Tutao GmbH）开发或支持。</string>
+	<string name="pulse_tuta_link_open">打开</string>
+</resources>

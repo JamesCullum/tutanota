@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Hivatkozás a Tutára</string>
+	<string name="pulse_tuta_link_message">Ez a hivatkozás ide vezet: %1$s, a Tuta weboldala. A hivatalos alkalmazáshoz hasonlóan a Pulse for Tuta itt a Tutára hivatkozik.\n\nA Pulse for Tuta egy nem hivatalos, alternatív Tuta Mail kliens. Nem a Tuta (Tutao GmbH) fejleszti és nem is támogatja.</string>
+	<string name="pulse_tuta_link_open">Megnyitás</string>
+</resources>

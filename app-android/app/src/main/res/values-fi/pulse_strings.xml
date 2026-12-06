@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Linkki Tutaan</string>
+	<string name="pulse_tuta_link_message">Tämä linkki vie osoitteeseen %1$s, Tutan verkkosivustolle. Kuten virallinen sovellus, Pulse for Tuta linkittää tässä Tutaan.\n\nPulse for Tuta on epävirallinen, vaihtoehtoinen Tuta Mail -sovellus. Se ei ole Tutan (Tutao GmbH) kehittämä eikä tukema.</string>
+	<string name="pulse_tuta_link_open">Avaa</string>
+</resources>

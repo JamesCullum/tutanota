@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Nuoroda į Tuta</string>
+	<string name="pulse_tuta_link_message">Ši nuoroda veda į %1$s – Tuta svetainę. Kaip ir oficiali programėlė, Pulse for Tuta čia nukreipia į Tuta.\n\nPulse for Tuta – neoficiali alternatyvi Tuta Mail programa. Jos nekuria ir nepalaiko Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Atidaryti</string>
+</resources>

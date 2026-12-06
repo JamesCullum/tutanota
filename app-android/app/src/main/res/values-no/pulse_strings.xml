@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Lenke til Tuta</string>
+	<string name="pulse_tuta_link_message">Denne lenken fører til %1$s, Tutas nettsted. Akkurat som den offisielle appen lenker Pulse for Tuta her til Tuta.\n\nPulse for Tuta er en uoffisiell, alternativ klient for Tuta Mail. Den er verken utviklet eller støttet av Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Åpne</string>
+</resources>

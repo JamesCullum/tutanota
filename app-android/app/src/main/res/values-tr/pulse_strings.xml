@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Tuta bağlantısı</string>
+	<string name="pulse_tuta_link_message">Bu bağlantı Tuta\'nın web sitesi olan %1$s adresine gider. Resmi uygulama gibi Pulse for Tuta da burada Tuta\'ya bağlantı verir.\n\nPulse for Tuta, Tuta Mail için resmi olmayan, alternatif bir istemcidir. Tuta (Tutao GmbH) tarafından geliştirilmez veya desteklenmez.</string>
+	<string name="pulse_tuta_link_open">Aç</string>
+</resources>

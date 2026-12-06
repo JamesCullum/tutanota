@@ -2,6 +2,7 @@ import { AppType, DomainConfig, EnvProvider, FeatureType, NEXTCLOUD_PREFIX, Paym
 import m from "mithril"
 import Mithril, { Children, ClassComponent, Component, RouteDefs, RouteResolver, Vnode, VnodeDOM } from "mithril"
 import { lang, languageCodeToTag, languages } from "../../ui/utils/LanguageViewModel.js"
+import { installPulseTranslations } from "../common/gui/pulse/PulseTranslations.js"
 import { root } from "../../ui/base/RootView.js"
 import { assertNotNull, isSessionStorageAvailable } from "../../platform-kit/utils"
 import { windowFacade } from "../common/misc/WindowFacade.js"
@@ -131,6 +132,7 @@ history.replaceState(null, "", nextCloudPrefix + startRoute)
 
 registerForMailto()
 
+installPulseTranslations(lang)
 import("../../ui/translations/en.js")
 	.then((en) => lang.init(en.default))
 	.then(async () => {

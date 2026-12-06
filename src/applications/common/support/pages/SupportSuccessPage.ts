@@ -56,9 +56,8 @@ export class SupportSuccessPage implements Component<SupportSuccessPageAttrs> {
 			])
 		} else {
 			return m.fragment({}, [
-				this.renderAppStoreLink(TutanotaConstants.TUTA_MAIL_APP_STORE_URL, closeDialog),
+				// Pulse for Tuta: only on Google Play, rated there instead of the official app
 				this.renderGooglePlayLink(TutanotaConstants.TUTA_MAIL_GOOGLE_PLAY_URL, closeDialog),
-				this.renderTrustPilotLink(TutanotaConstants.TRUST_PILOT_LINK, closeDialog),
 			])
 		}
 	}

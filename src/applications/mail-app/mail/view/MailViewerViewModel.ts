@@ -129,6 +129,7 @@ import { urlEncodeHtmlTags } from "../../../../ui/utils/FormatUtils"
 import { SETTINGS_PREFIX } from "../../../../ui/utils/RouteChange"
 import { SpamFilterBehavior } from "../model/SpamClassificationHandler"
 import { DriveModel } from "../../../drive-app/drive/model/DriveModel"
+import { cleanLinks } from "../../../common/gui/pulse/PulseCleanLinks"
 
 export const enum ContentBlockingStatus {
 	Block = "0",
@@ -1387,7 +1388,7 @@ export class MailViewerViewModel {
 			// we would try to do so twice, and on the second pass the mail body will be left blank
 			fragment,
 			inlineImageCids,
-			links,
+			links: cleanLinks(links), // Pulse for Tuta
 			blockedExternalContent,
 		}
 	}

@@ -14,6 +14,7 @@ import { createSurveyData, createSurveyDataPostIn, SurveyService_POST } from "@t
 import { TriggerType } from "../UserSatisfactionUtils"
 import { ClientDetectorSingleton } from "../../../../platform-kit/app-env/boot/ClientDetector"
 import { EnvProviderSingleton } from "@tutao/app-env"
+import { openAppFeedbackIssue, PULSE_APP_FEEDBACK_ON_GITHUB } from "../../gui/pulse/PulseSupport"
 
 interface SuggestionPageAttrs {
 	dialog: Dialog
@@ -83,6 +84,10 @@ export class SuggestionPage implements Component<SuggestionPageAttrs> {
 	}
 
 	private async onSendButtonClick() {
+		if (PULSE_APP_FEEDBACK_ON_GITHUB) {
+			this.dialog?.close()
+			return openAppFeedbackIssue(this.textFieldInput)
+		}
 		const send = async () => {
 			await locator.serviceExecutor.execute(
 				SurveyService_POST,

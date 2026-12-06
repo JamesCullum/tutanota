@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Tuta වෙත සබැඳිය</string>
+	<string name="pulse_tuta_link_message">මෙම සබැඳිය Tuta හි වෙබ් අඩවිය වන %1$s වෙත යොමු කරයි. නිල යෙදුම මෙන්ම, Pulse for Tuta ද මෙහි Tuta වෙත සබැඳේ.\n\nPulse for Tuta යනු Tuta Mail සඳහා නිල නොවන, විකල්ප සේවාලාභියෙකි. එය Tuta (Tutao GmbH) විසින් සාදා හෝ සහාය දක්වනු නොලැබේ.</string>
+	<string name="pulse_tuta_link_open">විවෘත කරන්න</string>
+</resources>

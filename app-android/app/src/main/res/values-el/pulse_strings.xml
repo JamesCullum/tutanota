@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Σύνδεσμος προς το Tuta</string>
+	<string name="pulse_tuta_link_message">Αυτός ο σύνδεσμος οδηγεί στο %1$s, τον ιστότοπο του Tuta. Όπως η επίσημη εφαρμογή, έτσι και το Pulse for Tuta παραπέμπει εδώ στο Tuta.\n\nΤο Pulse for Tuta είναι ένα ανεπίσημο, εναλλακτικό πρόγραμμα-πελάτης για το Tuta Mail. Δεν αναπτύσσεται ούτε υποστηρίζεται από την Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Άνοιγμα</string>
+</resources>

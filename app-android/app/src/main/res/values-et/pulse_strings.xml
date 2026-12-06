@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulse for Tuta, kept out of Tuta's strings.xml so updates don't conflict -->
+<resources>
+	<string name="pulse_tuta_link_title">Link Tutasse</string>
+	<string name="pulse_tuta_link_message">See link viib aadressile %1$s, Tuta veebisaidile. Nagu ametlik rakendus, viitab Pulse for Tuta siin Tutale.\n\nPulse for Tuta on mitteametlik alternatiivne Tuta Maili klient. Seda ei arenda ega toeta Tuta (Tutao GmbH).</string>
+	<string name="pulse_tuta_link_open">Ava</string>
+</resources>

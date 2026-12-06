@@ -23,6 +23,7 @@ import { ErrorInfo, errorToString } from "../../../platform-kit/utils/ErrorInfo"
 import { Keys } from "../../../ui/utils/KeyboardKeys"
 import { convertTextToHtml } from "../../../ui/utils/FormatUtils"
 import { ClientDetectorSingleton } from "../../../platform-kit/app-env/boot/ClientDetector"
+import { PULSE_REPORTS_ERRORS_ON_GITHUB, reportErrorOnGithub } from "../gui/pulse/PulseErrorReport"
 
 type FeedbackContent = {
 	message: string
@@ -292,6 +293,7 @@ export async function showErrorDialogNotLoggedIn(e: ErrorInfo): Promise<void> {
 }
 
 export async function sendFeedbackMail(content: FeedbackContent): Promise<void> {
+	if (PULSE_REPORTS_ERRORS_ON_GITHUB) return reportErrorOnGithub(content)
 	const name = ""
 	const mailAddress = "reports@tutao.de"
 	// We want to treat what we have as text, not as HTML so we escape it. This is an easy way to do it.
@@ -334,6 +336,7 @@ export async function sendFeedbackMail(content: FeedbackContent): Promise<void> 
 }
 
 async function sendToServer(error: ErrorInfo, userMessage: string | null, logs: DataFile[]) {
+	if (PULSE_REPORTS_ERRORS_ON_GITHUB) return
 	const clientType = (() => {
 		switch (EnvProviderSingleton.envProvider.getMode()) {
 			case Mode.Browser:
